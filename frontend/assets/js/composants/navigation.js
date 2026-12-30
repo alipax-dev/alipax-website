@@ -1,4 +1,4 @@
-import { applyLanguage } from './traductions.js?v=1.0.8';
+import { applyLanguage } from './traductions.js?v=1.0.9';
 
 /**
  * Navigation - Composant Menu Mobile
