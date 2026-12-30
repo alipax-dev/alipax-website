@@ -4,9 +4,34 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
+   Petits desktops (<= 1120px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1120px) {
+  .brand-logo {
+    height: 54px;
+  }
+}
+
+/* --------------------------------------------------------------------------
    Tablette & Moyens écrans (<= 980px)
    -------------------------------------------------------------------------- */
 @media (max-width: 980px) {
+  .brand-logo {
+    height: 46px;
+  }
+
+  #portfolio .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #portfolio .pf-toolbar {
+    flex-wrap: wrap;
+  }
+
+  #portfolio .portfolio-filters {
+    flex-wrap: wrap;
+  }
+
   .nav-links {
     gap: 17px;
   }
@@ -50,7 +75,12 @@
 
   /* Navigation mobile & menu dépliant */
   .nav {
-    height: 72px;
+    height: 88px;
+    gap: 12px;
+  }
+
+  .brand-logo {
+    height: 50px;
   }
 
   .menu-toggle {
@@ -64,7 +94,7 @@
 
   .nav-links {
     position: absolute;
-    top: 71px;
+    top: 87px;
     left: 0;
     right: 0;
     display: none;
@@ -72,9 +102,17 @@
     align-items: stretch;
     gap: 0;
     padding: 12px 22px 20px;
-    background: white;
-    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-bottom: 1px solid rgba(228, 234, 240, 0.72);
     box-shadow: 0 15px 25px rgba(23, 34, 62, 0.08);
+  }
+
+  .header.is-scrolled .nav-links {
+    background: rgba(255, 255, 255, 0.92);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
   }
 
   .nav-links.open {
@@ -114,15 +152,92 @@
     transform: scale(0.9) rotate(-9deg);
   }
 
-  /* Rail de compétences */
-  .capabilities-inner {
-    padding: 25px 0;
-    align-items: flex-start;
-    flex-direction: column;
+  .trust-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-block: 24px;
   }
 
-  .capability-list {
-    gap: 17px 23px;
+  #portfolio .pf-head {
+    margin-bottom: 28px;
+  }
+
+  #portfolio .pf-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  #portfolio .portfolio-filters {
+    width: 100%;
+    max-width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  #portfolio .portfolio-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  #portfolio .portfolio-filter {
+    flex-shrink: 0;
+    padding: 9px 12px;
+    font-size: 0.74rem;
+  }
+
+  #portfolio .portfolio-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  #portfolio .portfolio-card-body {
+    padding: 18px 18px 20px;
+  }
+
+  #portfolio .portfolio-preview-dialog {
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+  }
+
+  #portfolio .portfolio-preview-shell {
+    display: block;
+    min-height: 0;
+  }
+
+  #portfolio .portfolio-preview-media {
+    min-height: 0;
+    height: min(52vh, 340px);
+  }
+
+  #portfolio .portfolio-preview-media img {
+    max-height: 100%;
+  }
+
+  #portfolio .portfolio-preview-copy {
+    padding: 24px 22px 26px;
+  }
+
+  #portfolio .portfolio-preview-cta {
+    margin-top: 20px;
+  }
+
+  #portfolio .pf-foot {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px;
+  }
+
+  #portfolio .pf-foot-actions {
+    width: 100%;
+  }
+
+  #portfolio .pf-foot-ghost,
+  #portfolio .pf-foot-cta {
+    flex: 1 1 auto;
+    justify-content: center;
   }
 
   /* Sections générales */
@@ -139,8 +254,12 @@
     grid-template-columns: 1fr;
   }
 
+  #services .service-card:last-child {
+    grid-column: auto;
+  }
+
   .service-card {
-    min-height: 260px;
+    min-height: 230px;
   }
 
   /* Section À Propos */
@@ -156,6 +275,10 @@
   .about-card {
     max-width: 470px;
     min-height: 315px;
+  }
+
+  .team-grid {
+    gap: 20px;
   }
 
   /* Section Focus */
@@ -212,6 +335,13 @@
     padding: 38px 28px;
   }
 
+  #contact .cta-panel {
+    align-items: flex-start;
+    flex-direction: column;
+    text-align: left;
+    background-position: 58% center;
+  }
+
   .cta-panel:after {
     right: -5px;
     top: -45px;
@@ -237,6 +367,10 @@
    Petits Mobiles (<= 460px)
    -------------------------------------------------------------------------- */
 @media (max-width: 460px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+    max-width: 390px;
+  }
   .hero h1 {
     font-size: clamp(2.8rem, 13vw, 3.8rem);
   }
@@ -369,5 +503,34 @@
   .form-card,
   .contact-info-box {
     padding: 24px 20px;
+  }
+}
+
+@media (max-width: 460px) {
+  .brand-logo {
+    height: auto;
+    max-height: 44px;
+    max-width: min(132px, 38vw);
+  }
+}
+
+/* Section Comparaison « Avec nous / Sans nous » */
+@media (max-width: 980px) {
+  .compare-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 460px) {
+  .compare-scene {
+    height: 220px;
+    padding: 18px 16px 0;
+  }
+
+  .scene-float--prog,
+  .scene-float--stuck {
+    right: 10px;
+    bottom: 10px;
+    width: 104px;
   }
 }

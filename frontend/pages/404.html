@@ -3,71 +3,94 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Page Non Trouvée (404) — ALIPAX Burundi</title>
-    <meta name="description" content="La page demandée n'existe pas ou a été déplacée. Retrouvez nos services de développement web et logiciel à Bujumbura, Burundi." />
     <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Page introuvable (404) — ALIPAX Burundi</title>
+    <meta name="description" content="La page demandée est introuvable. Retournez à l’accueil d’ALIPAX ou découvrez nos services." />
     <link rel="icon" href="/favicon.ico" />
-
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-    <link rel="stylesheet" href="/assets/css/principal.css?v=1.2.1" />
-    <link rel="stylesheet" href="/assets/css/composants.css?v=1.2.1" />
-    <link rel="stylesheet" href="/assets/css/animations.css?v=1.2.1" />
-    <link rel="stylesheet" href="/assets/css/responsive.css?v=1.2.1" />
-
-    <script type="module" src="/assets/js/composants/navigation.js?v=1.2.1"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/css/principal.css?v=1.2.27" />
+    <link rel="stylesheet" href="/assets/css/composants.css?v=1.2.39" />
+    <script type="module" src="/assets/js/composants/navigation.js?v=1.3.5"></script>
+    <style>
+      body { min-height: 100vh; background-color: var(--paper); background-image: var(--paper-texture); background-size: 180px 180px; }
+      .not-found { min-height: 100vh; display: flex; flex-direction: column; }
+      .not-found-header { width: min(1120px, calc(100% - 48px)); margin: 0 auto; padding: 28px 0; }
+      .not-found-main { flex: 1; display: grid; place-items: center; padding: 32px 24px 64px; }
+      .not-found-panel { position: relative; isolation: isolate; overflow: hidden; width: min(100%, 1080px); min-height: 510px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 24px; padding: clamp(32px, 6vw, 76px); background: #fff; border: 1px solid #e6edf2; border-radius: 28px; box-shadow: 0 24px 70px rgba(23, 45, 72, .08); animation: panel-enter .7s cubic-bezier(.2,.75,.25,1) both; }
+      .not-found-panel::before { content: ''; position: absolute; z-index: -1; width: 390px; height: 390px; top: -250px; right: -100px; border: 1px solid rgba(22, 135, 181, .12); border-radius: 50%; box-shadow: 0 0 0 36px rgba(22, 135, 181, .025), 0 0 0 72px rgba(45, 191, 100, .025); }
+      .not-found-copy { max-width: 440px; }
+      .not-found-code { display: inline-flex; align-items: center; gap: 9px; padding: 8px 12px; color: var(--blue-deep); background: #edf7fb; border: 1px solid #dcecf3; border-radius: 30px; font-size: .76rem; font-weight: 700; letter-spacing: .08em; }
+      .not-found-code::before { content: ''; width: 14px; height: 13px; background: linear-gradient(var(--blue-strong),var(--blue-strong)),linear-gradient(var(--green),var(--green)),linear-gradient(var(--red),var(--red)); background-size: 3px 9px,3px 13px,3px 7px; background-position: 0 3px,5px 0,10px 6px; background-repeat: no-repeat; }
+      .not-found h1 { margin-top: 22px; color: var(--navy); font: 800 clamp(2.3rem, 5vw, 3.7rem)/1.08 'Manrope', sans-serif; letter-spacing: -.06em; }
+      .not-found-copy p { margin-top: 16px; max-width: 390px; color: var(--muted); font-size: 1rem; line-height: 1.8; }
+      .not-found-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+      .not-found-actions .btn { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0 19px; border-radius: 10px; font-size: .9rem; font-weight: 700; }
+      .not-found-actions .btn-primary { color: #fff; background: var(--blue-deep); }
+      .not-found-actions .btn-secondary { color: var(--navy); background: #f3f6f8; }
+      .not-found-actions a { transition: transform .2s ease, background-color .2s ease; }
+      .not-found-actions a:hover { transform: translateY(-2px); }
+      .not-found-art { width: 100%; max-width: 430px; justify-self: end; }
+      .not-found-art img { display: block; width: 100%; height: auto; animation: art-float 5s ease-in-out 700ms infinite; }
+      .not-found-footer { padding: 0 24px 24px; color: #7b8797; text-align: center; font-size: .78rem; }
+      .not-found-header { display: flex; align-items: center; justify-content: space-between; }
+      :root:not([data-theme="light"]) .not-found-panel { background: var(--dark-surface); border-color: var(--dark-border); box-shadow: 0 24px 70px rgba(0, 0, 0, .3); }
+      :root:not([data-theme="light"]) .not-found h1 { color: #eee9df; }
+      :root:not([data-theme="light"]) .not-found-code { color: #8ed6f2; background: var(--dark-surface-raised); border-color: var(--dark-border); }
+      :root:not([data-theme="light"]) .not-found-actions .btn-secondary { color: #eee9df; background: var(--dark-surface-raised); }
+      :root:not([data-theme="light"]) .not-found-footer { color: #b7b1a6; }
+      @keyframes panel-enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes art-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+      @media (max-width: 700px) {
+        .not-found-header { width: calc(100% - 36px); padding: 20px 0; }
+        .not-found-header .brand-logo { height: auto; max-height: 46px; max-width: min(142px, 42vw); }
+        .not-found-main { padding: 16px 18px 40px; }
+        .not-found-panel { grid-template-columns: 1fr; gap: 12px; min-height: auto; padding: 34px 26px 24px; border-radius: 22px; }
+        .not-found-copy { order: 1; }
+        .not-found-art { order: 0; width: min(100%, 290px); justify-self: center; }
+        .not-found h1 { margin-top: 17px; }
+        .not-found-actions { margin-top: 22px; }
+        .not-found-actions .btn { flex: 1 1 150px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .not-found-panel, .not-found-art img { animation: none; }
+        .not-found-actions a { transition: none; }
+      }
+    </style>
   </head>
   <body>
-    <header class="header">
-      <nav class="nav container" aria-label="Navigation principale">
-        <a class="wordmark" href="/" aria-label="ALIPAX, accueil">
-          <span class="wordmark-accent" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="wordmark-text">ALIPAX</span>
+    <div class="not-found">
+      <header class="not-found-header">
+        <a class="wordmark wordmark--logo" href="/" aria-label="ALIPAX, accueil">
+          <img
+            class="brand-logo"
+            src="/assets/images/logos/alipax_header_logo_transparent.png"
+            alt="ALIPAX — Software Development Company"
+            width="2172"
+            height="724"
+            decoding="async"
+          />
         </a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">
-          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
-        </button>
-        <ul class="nav-links" id="navLinks">
-          <li><a href="/">Accueil</a></li>
-          <li><a href="/a-propos">À propos de nous</a></li>
-          <li><a href="/nos-services">Services</a></li>
-          <li><a href="/projets">Réalisations</a></li>
-          <li><a href="/technologies">Technologies</a></li>
-          <li><a href="/contact">Contact</a></li>
-        </ul>
-        <a class="nav-cta" href="/demarrer-un-projet">Décrire mon projet ↗</a>
-      </nav>
-    </header>
-
-    <main>
-      <section class="page-section" style="padding: 100px 0; text-align: center;">
-        <div class="container" style="max-width: 600px;">
-          <strong style="font: 800 clamp(4rem, 8vw, 7rem) / 1 'Manrope', sans-serif; color: var(--blue-deep); display: block; margin-bottom: 20px;">
-            404
-          </strong>
-          <h1 style="font: 800 clamp(1.6rem, 3vw, 2.2rem) 'Manrope', sans-serif; color: var(--navy); margin-bottom: 15px;">
-            Page introuvable
-          </h1>
-          <p style="color: var(--muted); font-size: 1rem; line-height: 1.8; margin-bottom: 30px;">
-            La ressource demandée semble avoir été déplacée ou n'existe plus. Retournez à la page d'accueil ou découvrez nos services à Bujumbura.
-          </p>
-          <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
-            <a class="btn" href="/">Retour à l'accueil</a>
-            <a class="btn btn-light" href="/nos-services">Voir nos services</a>
+      </header>
+      <main class="not-found-main">
+        <section class="not-found-panel" aria-labelledby="not-found-title">
+          <div class="not-found-copy">
+            <span class="not-found-code">ERREUR 404</span>
+            <h1 id="not-found-title">Cette page a pris un autre chemin.</h1>
+            <p>Le lien est peut-être incorrect ou la page a été déplacée. Pas de souci, vous pouvez repartir d’ici.</p>
+            <div class="not-found-actions">
+              <a class="btn btn-primary" href="/">Retour à l’accueil <span aria-hidden="true">↗</span></a>
+              <a class="btn btn-secondary" href="/nos-services">Nos services</a>
+            </div>
           </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <div class="container">
-        <div class="footer-bottom" style="border: 0; padding: 0;">
-          <span>© 2026 ALIPAX. Bujumbura, Burundi.</span>
-          <span><a href="/contact">Contact</a> · <a href="/">Accueil</a></span>
-        </div>
-      </div>
-    </footer>
+          <div class="not-found-art">
+            <img src="/assets/images/404/404-developer.png" alt="Un développeur cherche le bon chemin" width="780" height="595" />
+          </div>
+        </section>
+      </main>
+      <footer class="not-found-footer">© 2026, <span class="footer-brand">ALIPAX</span>. Tous droits réservés.</footer>
+    </div>
   </body>
 </html>
