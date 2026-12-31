@@ -94,35 +94,88 @@
 }
 
 /* --------------------------------------------------------------------------
-   Section Comparaison « Avec nous / Sans nous »
+   Menu mobile : ouverture fluide du panneau
    -------------------------------------------------------------------------- */
-@keyframes checkPop {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.12) rotate(6deg); }
+@keyframes navMenuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
-@keyframes warnShake {
-  0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(-10deg); }
-  75% { transform: rotate(10deg); }
+/* --------------------------------------------------------------------------
+   Section Comparaison « Avec nous / Sans nous »
+   Les valeurs par défaut (sans .show ou en prefers-reduced-motion) laissent
+   les tracés entièrement visibles : aucune information n'est masquée.
+   -------------------------------------------------------------------------- */
+.compare-stage.show .compare-curve-path {
+  animation: compareCurveDraw 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
 }
 
-@keyframes qFloat {
-  0%, 100% { transform: translateY(0) rotate(-6deg); }
-  50% { transform: translateY(-8px) rotate(8deg); }
+.compare-stage.show .compare-curve-path--without {
+  animation-delay: 0.35s;
 }
 
-@keyframes sceneWobble {
-  0%, 100% { transform: rotate(-3deg) translateY(10px); }
-  50% { transform: rotate(-1.5deg) translateY(6px); }
+.compare-node,
+.compare-beacon {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
-@keyframes progressFill {
-  0% { transform: scaleX(0.15); }
-  55%, 100% { transform: scaleX(1); }
+.compare-stage.show .compare-node {
+  animation: compareNodeReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@keyframes progressStuck {
-  0%, 100% { transform: scaleX(1); opacity: 1; }
-  50% { transform: scaleX(0.9); opacity: 0.6; }
+.compare-stage.show .compare-node--1 { animation-delay: 0.65s; }
+.compare-stage.show .compare-node--2 { animation-delay: 0.95s; }
+.compare-stage.show .compare-node--3 { animation-delay: 1.25s; }
+
+.compare-stage.show .compare-beacon {
+  animation: compareNodeReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.65s both;
+}
+
+.compare-stage.show .compare-beacon-pulse {
+  animation: compareBeaconPulse 3.2s ease-out 2.2s infinite;
+}
+
+@keyframes compareCurveDraw {
+  from { stroke-dashoffset: 1000; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes compareNodeReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes compareBeaconPulse {
+  0% {
+    transform: scale(0.65);
+    opacity: 0.55;
+  }
+  70%, 100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes comparePanelFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

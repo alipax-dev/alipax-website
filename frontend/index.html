@@ -37,12 +37,12 @@
 
     <!-- Feuilles de styles séparées selon l'architecture ALIPAX -->
     <link rel="stylesheet" href="/assets/css/principal.css?v=1.2.54" />
-    <link rel="stylesheet" href="/assets/css/composants.css?v=1.2.46" />
-    <link rel="stylesheet" href="/assets/css/animations.css?v=1.2.2" />
-    <link rel="stylesheet" href="/assets/css/responsive.css?v=1.2.23" />
+    <link rel="stylesheet" href="/assets/css/composants.css?v=1.2.48" />
+    <link rel="stylesheet" href="/assets/css/animations.css?v=1.2.3" />
+    <link rel="stylesheet" href="/assets/css/responsive.css?v=1.2.25" />
 
     <!-- Script applicatif modulaire -->
-    <script type="module" src="/assets/js/pages/accueil.js?v=1.2.11"></script>
+    <script type="module" src="/assets/js/pages/accueil.js?v=1.2.12"></script>
   </head>
   <body>
     <!-- En-tête & Navigation -->
@@ -882,114 +882,175 @@
             </p>
           </div>
 
-          <div class="compare-grid">
-            <article class="compare-panel compare-panel--with reveal">
-              <header class="compare-panel-head">
-                <span class="compare-badge compare-badge--with">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
-                  Fait par nous
-                </span>
-                <h3>Votre projet prend forme, proprement.</h3>
-              </header>
+          <div class="compare-stage reveal" data-compare-stage data-active-panel="with">
+            <div class="compare-switch" role="group" aria-label="Choisir la trajectoire à afficher">
+              <span class="compare-switch-glider" aria-hidden="true"></span>
+              <button type="button" class="compare-switch-btn is-active" data-compare-target="with" aria-pressed="true">
+                <span class="compare-switch-dot compare-switch-dot--with" aria-hidden="true"></span>
+                <span>Fait par nous</span>
+              </button>
+              <button type="button" class="compare-switch-btn" data-compare-target="without" aria-pressed="false">
+                <span class="compare-switch-dot compare-switch-dot--without" aria-hidden="true"></span>
+                <span>Sans nous</span>
+              </button>
+            </div>
 
-              <div class="compare-scene compare-scene--with" aria-hidden="true">
-                <div class="scene-window scene-window--ok">
-                  <div class="scene-bar"><i></i><i></i><i></i></div>
-                  <div class="scene-ok-nav"><span></span><span></span><span></span><b></b></div>
-                  <div class="scene-ok-hero">
-                    <div class="scene-ok-copy">
-                      <i class="l1"></i><i class="l2"></i><i class="l3"></i>
-                      <span class="scene-ok-btn"></span>
-                    </div>
-                    <div class="scene-ok-art"><span></span></div>
+            <div class="compare-stage-grid">
+              <article class="compare-side compare-side--with" data-compare-panel="with">
+                <header>
+                  <div class="compare-side-topline">
+                    <span class="compare-emblem" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6" /></svg>
+                    </span>
+                    <span class="compare-badge-text">Fait par nous</span>
+                    <span class="compare-topline-rule" aria-hidden="true"></span>
                   </div>
-                  <div class="scene-ok-cards"><span></span><span></span><span></span></div>
-                </div>
-                <div class="scene-float scene-float--check">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6" /></svg>
-                </div>
-                <div class="scene-float scene-float--prog">
-                  <span>Avancement</span>
-                  <div class="scene-progress"><i></i></div>
-                  <b>100%</b>
-                </div>
-              </div>
+                  <h3>Votre projet prend forme, proprement.</h3>
+                </header>
 
-              <ul class="compare-list compare-list--with">
-                <li>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
-                  <span><strong>Un objectif clair.</strong> Le périmètre est décidé ensemble avant d’écrire une ligne de code.</span>
-                </li>
-                <li>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
-                  <span><strong>Des écrans simples.</strong> Chaque page est pensée pour vos utilisateurs et leurs tâches.</span>
-                </li>
-                <li>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
-                  <span><strong>Un code testé.</strong> Les parcours sont vérifiés avant la mise en ligne, pas après.</span>
-                </li>
-                <li>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
-                  <span><strong>Une équipe qui reste joignable.</strong> Nous répondons encore après la livraison.</span>
-                </li>
-              </ul>
-            </article>
-
-            <article class="compare-panel compare-panel--without reveal">
-              <header class="compare-panel-head">
-                <span class="compare-badge compare-badge--without">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
-                  Sans nous
-                </span>
-                <h3>Votre projet piétine, dans le flou.</h3>
-              </header>
-
-              <div class="compare-scene compare-scene--without" aria-hidden="true">
-                <div class="scene-window scene-window--broken">
-                  <div class="scene-bar"><i></i><i></i><i></i></div>
-                  <div class="scene-ko-nav"><span></span><span></span><b></b></div>
-                  <div class="scene-ko-body">
-                    <i class="l1"></i><i class="l2"></i>
-                    <div class="scene-ko-row"><span></span><span></span></div>
-                    <div class="scene-ko-row scene-ko-row--offset"><span></span><span></span></div>
+                <div class="compare-viz" aria-hidden="true">
+                  <svg viewBox="0 0 560 180">
+                    <defs>
+                      <linearGradient id="cmpAreaWith" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#2dbf64" stop-opacity="0.2" />
+                        <stop offset="100%" stop-color="#2dbf64" stop-opacity="0" />
+                      </linearGradient>
+                      <linearGradient id="cmpStrokeWith" gradientUnits="userSpaceOnUse" x1="32" y1="124" x2="520" y2="28">
+                        <stop offset="0%" stop-color="#2dbf64" style="stop-color: var(--cmp-curve-start, #2dbf64)" />
+                        <stop offset="100%" stop-color="#1687b5" style="stop-color: var(--cmp-curve-end, #1687b5)" />
+                      </linearGradient>
+                    </defs>
+                    <g fill="none">
+                      <line class="compare-viz-grid-line" x1="24" y1="36" x2="536" y2="36" vector-effect="non-scaling-stroke" />
+                      <line class="compare-viz-grid-line" x1="24" y1="88" x2="536" y2="88" vector-effect="non-scaling-stroke" />
+                      <line class="compare-viz-grid-line" x1="24" y1="140" x2="536" y2="140" vector-effect="non-scaling-stroke" />
+                      <line class="compare-viz-grid-line" x1="32" y1="16" x2="32" y2="152" vector-effect="non-scaling-stroke" />
+                      <line class="compare-viz-grid-line" x1="156" y1="16" x2="156" y2="152" vector-effect="non-scaling-stroke" />
+                      <line class="compare-viz-grid-line" x1="280" y1="16" x2="280" y2="152" vector-effect="non-scaling-stroke" />
+                      <line class="compare-viz-grid-line" x1="404" y1="16" x2="404" y2="152" vector-effect="non-scaling-stroke" />
+                      <line class="compare-viz-grid-line" x1="528" y1="16" x2="528" y2="152" vector-effect="non-scaling-stroke" />
+                    </g>
+                    <path d="M 32 124 C 88 122 120 102 156 94 C 206 82 240 80 280 68 C 328 54 366 44 404 38 C 448 31 488 29 520 28 L 520 152 L 32 152 Z" fill="url(#cmpAreaWith)" />
+                    <path class="compare-curve-path compare-curve-path--with" pathLength="1000" d="M 32 124 C 88 122 120 102 156 94 C 206 82 240 80 280 68 C 328 54 366 44 404 38 C 448 31 488 29 520 28" />
+                    <g class="compare-node compare-node--1">
+                      <circle class="compare-node-halo" cx="156" cy="94" r="10" />
+                      <circle class="compare-node-ring" cx="156" cy="94" r="4.6" />
+                    </g>
+                    <g class="compare-node compare-node--2">
+                      <circle class="compare-node-halo" cx="280" cy="68" r="10" />
+                      <circle class="compare-node-ring" cx="280" cy="68" r="4.6" />
+                    </g>
+                    <g class="compare-node compare-node--3">
+                      <circle class="compare-node-halo" cx="404" cy="38" r="10" />
+                      <circle class="compare-node-ring" cx="404" cy="38" r="4.6" />
+                    </g>
+                    <circle class="compare-viz-origin-ring" cx="32" cy="124" r="6.5" />
+                    <circle class="compare-viz-origin-dot" cx="32" cy="124" r="2.3" />
+                    <g class="compare-beacon">
+                      <circle class="compare-beacon-pulse" cx="520" cy="28" r="19" />
+                      <circle class="compare-beacon-disc" cx="520" cy="28" r="13" />
+                      <path class="compare-beacon-check" d="M514 28l4 4 8-8" />
+                    </g>
+                  </svg>
+                  <div class="compare-viz-foot">
+                    <span>Même objectif</span>
+                    <span class="compare-readout">Avancement <b>100%</b></span>
                   </div>
                 </div>
-                <div class="scene-float scene-float--warn">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 7v6M12 17h.01" /></svg>
-                </div>
-                <div class="scene-float scene-float--q">?</div>
-                <div class="scene-float scene-float--stuck">
-                  <span>Avancement</span>
-                  <div class="scene-progress scene-progress--stuck"><i></i></div>
-                  <b>35%</b>
-                </div>
-              </div>
 
-              <ul class="compare-list compare-list--without">
-                <li>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
-                  <span><strong>Des allers-retours sans fin.</strong> Personne ne tranche, le projet repart sans cesse de zéro.</span>
-                </li>
-                <li>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
-                  <span><strong>Des écrans confus.</strong> Vos visiteurs se perdent et repartent sans vous contacter.</span>
-                </li>
-                <li>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
-                  <span><strong>Des erreurs découvertes trop tard.</strong> Les bugs apparaissent une fois le site en ligne.</span>
-                </li>
-                <li>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
-                  <span><strong>Plus personne à joindre.</strong> Après la livraison, chaque correction devient un problème.</span>
-                </li>
-              </ul>
-            </article>
+                <ul class="compare-list compare-list--with">
+                  <li>
+                    <span class="compare-item-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6" /></svg></span>
+                    <span class="compare-item-text"><strong>Un objectif clair.</strong> Le périmètre est décidé ensemble avant d’écrire une ligne de code.</span>
+                  </li>
+                  <li>
+                    <span class="compare-item-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6" /></svg></span>
+                    <span class="compare-item-text"><strong>Des écrans simples.</strong> Chaque page est pensée pour vos utilisateurs et leurs tâches.</span>
+                  </li>
+                  <li>
+                    <span class="compare-item-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6" /></svg></span>
+                    <span class="compare-item-text"><strong>Un code testé.</strong> Les parcours sont vérifiés avant la mise en ligne, pas après.</span>
+                  </li>
+                  <li>
+                    <span class="compare-item-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6" /></svg></span>
+                    <span class="compare-item-text"><strong>Une équipe qui reste joignable.</strong> Nous répondons encore après la livraison.</span>
+                  </li>
+                </ul>
+              </article>
+
+              <article class="compare-side compare-side--without" data-compare-panel="without">
+                <header>
+                  <div class="compare-side-topline">
+                    <span class="compare-emblem" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
+                    </span>
+                    <span class="compare-badge-text">Sans nous</span>
+                    <span class="compare-topline-rule" aria-hidden="true"></span>
+                  </div>
+                  <h3>Votre projet piétine, dans le flou.</h3>
+                </header>
+
+                <div class="compare-viz" aria-hidden="true">
+                  <svg viewBox="0 0 560 180">
+                    <g fill="none">
+                      <line class="compare-viz-grid-line" x1="24" y1="36" x2="536" y2="36" vector-effect="non-scaling-stroke" />
+                      <line class="compare-viz-grid-line" x1="24" y1="88" x2="536" y2="88" vector-effect="non-scaling-stroke" />
+                      <line class="compare-viz-grid-line" x1="24" y1="140" x2="536" y2="140" vector-effect="non-scaling-stroke" />
+                      <line class="compare-viz-grid-line" x1="32" y1="16" x2="32" y2="152" vector-effect="non-scaling-stroke" />
+                      <line class="compare-viz-grid-line" x1="156" y1="16" x2="156" y2="152" vector-effect="non-scaling-stroke" />
+                      <line class="compare-viz-grid-line" x1="280" y1="16" x2="280" y2="152" vector-effect="non-scaling-stroke" />
+                      <line class="compare-viz-grid-line" x1="404" y1="16" x2="404" y2="152" vector-effect="non-scaling-stroke" />
+                      <line class="compare-viz-grid-line" x1="528" y1="16" x2="528" y2="152" vector-effect="non-scaling-stroke" />
+                    </g>
+                    <path class="compare-curve-underlay" d="M 32 124 C 86 122 118 100 162 88 C 206 76 236 92 224 116 C 212 140 166 134 170 108 C 173 88 214 92 256 106 C 292 118 316 122 346 118 C 376 114 392 126 418 123 C 434 121 444 125 456 125" />
+                    <path class="compare-curve-path compare-curve-path--without" pathLength="1000" d="M 32 124 C 86 122 118 100 162 88 C 206 76 236 92 224 116 C 212 140 166 134 170 108 C 173 88 214 92 256 106 C 292 118 316 122 346 118 C 376 114 392 126 418 123 C 434 121 444 125 456 125" />
+                    <path class="compare-curve-tail" d="M 468 125 C 486 125 500 127 516 128" />
+                    <circle class="compare-viz-origin-ring" cx="32" cy="124" r="6.5" />
+                    <circle class="compare-viz-origin-dot" cx="32" cy="124" r="2.3" />
+                    <g class="compare-beacon">
+                      <circle class="compare-stall-halo" cx="456" cy="125" r="19" />
+                      <circle class="compare-stall-disc" cx="456" cy="125" r="13" />
+                      <path class="compare-stall-mark" d="M456 119v6" />
+                      <circle class="compare-stall-dot" cx="456" cy="129.5" r="1.35" />
+                    </g>
+                  </svg>
+                  <div class="compare-viz-foot">
+                    <span>Même objectif</span>
+                    <span class="compare-readout compare-readout--without">Avancement <b>35%</b></span>
+                  </div>
+                </div>
+
+                <ul class="compare-list compare-list--without">
+                  <li>
+                    <span class="compare-item-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg></span>
+                    <span class="compare-item-text"><strong>Des allers-retours sans fin.</strong> Personne ne tranche, le projet repart sans cesse de zéro.</span>
+                  </li>
+                  <li>
+                    <span class="compare-item-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg></span>
+                    <span class="compare-item-text"><strong>Des écrans confus.</strong> Vos visiteurs se perdent et repartent sans vous contacter.</span>
+                  </li>
+                  <li>
+                    <span class="compare-item-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg></span>
+                    <span class="compare-item-text"><strong>Des erreurs découvertes trop tard.</strong> Les bugs apparaissent une fois le site en ligne.</span>
+                  </li>
+                  <li>
+                    <span class="compare-item-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg></span>
+                    <span class="compare-item-text"><strong>Plus personne à joindre.</strong> Après la livraison, chaque correction devient un problème.</span>
+                  </li>
+                </ul>
+              </article>
+            </div>
+
+            <span class="compare-spine-badge" aria-hidden="true">VS</span>
+
+            <footer class="compare-stage-foot">
+              <p class="compare-footnote">Même objectif. Deux trajectoires.</p>
+              <a class="compare-cta" href="/demarrer-un-projet">
+                <span>Choisissons la vôtre</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </a>
+            </footer>
           </div>
-
-          <p class="compare-footnote reveal">
-            Même objectif. Deux trajectoires.
-            <a href="/demarrer-un-projet">Choisissons la vôtre <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
-          </p>
         </div>
       </section>
 

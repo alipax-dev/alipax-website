@@ -3,7 +3,7 @@
  * Orchestre les composants et animations spécifiques à la landing page ALIPAX.
  */
 
-import { initNavigation } from '../composants/navigation.js?v=1.3.6';
+import { initNavigation } from '../composants/navigation.js?v=1.3.7';
 
 /**
  * Met à jour dynamiquement l'année dans le copyright du footer.
@@ -207,6 +207,51 @@ function initPortfolioPreview() {
 }
 
 /**
+ * Initialise le sélecteur segmenté de la section comparaison sur mobile.
+ * Sans JavaScript (ou la classe .is-switchable), les deux panneaux restent empilés et visibles.
+ */
+function initCompareSwitch() {
+  const stage = document.querySelector('[data-compare-stage]');
+  if (!stage) return;
+
+  const buttons = Array.from(stage.querySelectorAll('[data-compare-target]'));
+  const panels = Array.from(stage.querySelectorAll('[data-compare-panel]'));
+  if (!buttons.length || !panels.length) return;
+
+  const validTargets = new Set(buttons.map((button) => button.dataset.compareTarget));
+  const initialTarget = validTargets.has(stage.dataset.activePanel) ? stage.dataset.activePanel : 'with';
+
+  const setActivePanel = (target, { focus = false } = {}) => {
+    if (!validTargets.has(target)) return;
+
+    stage.dataset.activePanel = target;
+    buttons.forEach((button) => {
+      const isActive = button.dataset.compareTarget === target;
+      button.classList.toggle('is-active', isActive);
+      button.setAttribute('aria-pressed', String(isActive));
+      if (isActive && focus) button.focus();
+    });
+  };
+
+  setActivePanel(initialTarget);
+  stage.classList.add('is-switchable');
+
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      setActivePanel(button.dataset.compareTarget);
+    });
+
+    button.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      const direction = event.key === 'ArrowRight' ? 1 : -1;
+      const nextIndex = (index + direction + buttons.length) % buttons.length;
+      setActivePanel(buttons[nextIndex].dataset.compareTarget, { focus: true });
+    });
+  });
+}
+
+/**
  * Initialisation principale de la page d'accueil.
  */
 export function initAccueil() {
@@ -222,6 +267,8 @@ export function initAccueil() {
   initPortfolioFilters();
 
   initPortfolioPreview();
+
+  initCompareSwitch();
 
 }
 

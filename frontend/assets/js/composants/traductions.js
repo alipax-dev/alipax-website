@@ -727,6 +727,62 @@ Object.assign(translations.rn, {
   ". Tous droits réservés. · Bujumbura · Uvira (Sud-Kivu)": ". Uburenganzira bwose burafitwe. · Bujumbura · Uvira (Sud-Kivu)"
 });
 
+Object.assign(translations.en, {
+  "La différence ALIPAX": "The ALIPAX difference",
+  "Fait par nous": "Built by us",
+  "Sans nous": "Without us",
+  "Votre projet prend forme, proprement.": "Your project takes shape, cleanly.",
+  "Votre projet piétine, dans le flou.": "Your project stalls in uncertainty.",
+  "Même objectif": "Same objective",
+  "Avancement": "Progress",
+  "Choisissons la vôtre": "Let’s choose yours",
+  "Choisir la trajectoire à afficher": "Choose which trajectory to display",
+  "Un objectif clair.": "A clear goal.",
+  "Le périmètre est décidé ensemble avant d’écrire une ligne de code.": "The scope is decided together before writing a single line of code.",
+  "Des écrans simples.": "Simple screens.",
+  "Chaque page est pensée pour vos utilisateurs et leurs tâches.": "Every page is designed around your users and their tasks.",
+  "Un code testé.": "Tested code.",
+  "Les parcours sont vérifiés avant la mise en ligne, pas après.": "User journeys are verified before launch, not after.",
+  "Une équipe qui reste joignable.": "A team that stays reachable.",
+  "Nous répondons encore après la livraison.": "We still respond after delivery.",
+  "Des allers-retours sans fin.": "Endless back-and-forth.",
+  "Personne ne tranche, le projet repart sans cesse de zéro.": "Nobody makes decisions, and the project keeps starting over.",
+  "Des écrans confus.": "Confusing screens.",
+  "Vos visiteurs se perdent et repartent sans vous contacter.": "Your visitors get lost and leave without contacting you.",
+  "Des erreurs découvertes trop tard.": "Errors discovered too late.",
+  "Les bugs apparaissent une fois le site en ligne.": "Bugs appear once the site goes live.",
+  "Plus personne à joindre.": "No one left to reach.",
+  "Après la livraison, chaque correction devient un problème.": "After delivery, every fix becomes a problem."
+});
+
+Object.assign(translations.rn, {
+  "La différence ALIPAX": "Itandukanya rya ALIPAX",
+  "Fait par nous": "Twabikoze",
+  "Sans nous": "Nta natwe",
+  "Votre projet prend forme, proprement.": "Umugambi wanyu utungwa neza.",
+  "Votre projet piétine, dans le flou.": "Umugambi wanyu urahagarara mu mwijima.",
+  "Même objectif": "Intego imwe",
+  "Avancement": "Aho turashitse",
+  "Choisissons la vôtre": "Hitamwo iyanyu",
+  "Choisir la trajectoire à afficher": "Hitamwo inzira yo kwerekana",
+  "Un objectif clair.": "Intego isobanutse.",
+  "Le périmètre est décidé ensemble avant d’écrire une ligne de code.": "Ivyo tuzokora bihamwa hamwe mbere yo kuyandika kode.",
+  "Des écrans simples.": "Imigaragarire yoroshye.",
+  "Chaque page est pensée pour vos utilisateurs et leurs tâches.": "Buri paji yategurwa abakoresha banyu no kazi zabo.",
+  "Un code testé.": "Kode yageragejwe.",
+  "Les parcours sont vérifiés avant la mise en ligne, pas après.": "Bigenzurwa mbere y’uko bisohoka, si nyuma y’uko bimaze kumenyekana.",
+  "Une équipe qui reste joignable.": "Umugwi uba uhoraho kuvugisha.",
+  "Nous répondons encore après la livraison.": "Tugarura inyishu kandi nyuma yo gutanga umugambi.",
+  "Des allers-retours sans fin.": "Gusubira inyuma kudashira.",
+  "Personne ne tranche, le projet repart sans cesse de zéro.": "Nta wemera gutora, umugambi utangura kenshi ku ntangiriro.",
+  "Des écrans confus.": "Imigaragarire zidakwirana.",
+  "Vos visiteurs se perdent et repartent sans vous contacter.": "Abasura banyu bashwarara kandi basubira batakuhamagaye.",
+  "Des erreurs découvertes trop tard.": "Amakosa aboneka nyuma y’igihe.",
+  "Les bugs apparaissent une fois le site en ligne.": "Amakosa avuka igihe urubuga ruri ku murongo.",
+  "Plus personne à joindre.": "Nta wundi usangwa.",
+  "Après la livraison, chaque correction devient un problème.": "Nyuma yo gutanga umugambi, gushuza ibice biba ikibazo."
+});
+
 export function applyLanguage(language) {
   if (language === 'fr' || !translations[language]) return;
   const dictionary = translations[language];

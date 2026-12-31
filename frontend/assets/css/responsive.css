@@ -32,14 +32,6 @@
     flex-wrap: wrap;
   }
 
-  .nav-links {
-    gap: 17px;
-  }
-
-  .nav-links a {
-    font-size: 0.77rem;
-  }
-
   .hero-grid {
     gap: 35px;
   }
@@ -71,59 +63,6 @@
 @media (max-width: 760px) {
   .container {
     width: min(100% - 36px, var(--container));
-  }
-
-  /* Navigation mobile & menu dépliant */
-  .nav {
-    position: relative;
-    height: 88px;
-    gap: 12px;
-  }
-
-  .brand-logo {
-    height: 50px;
-  }
-
-  .menu-toggle {
-    display: grid;
-    place-items: center;
-  }
-
-  .nav-cta {
-    display: none;
-  }
-
-  .nav-links {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    display: none;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: 12px 22px 20px;
-    background: var(--paper);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    border-bottom: 1px solid rgba(228, 234, 240, 0.72);
-    box-shadow: 0 15px 25px rgba(23, 34, 62, 0.08);
-  }
-
-  .header.is-scrolled .nav-links {
-    background: rgba(255, 255, 255, 0.92);
-    -webkit-backdrop-filter: blur(20px);
-    backdrop-filter: blur(20px);
-  }
-
-  .nav-links.open {
-    display: flex;
-  }
-
-  .nav-links a {
-    display: block;
-    padding: 13px 0;
-    font-size: 0.88rem;
   }
 
   /* Section Hero responsive */
@@ -514,31 +453,235 @@
   }
 }
 
-@media (max-width: 460px) {
+/* ==========================================================================
+   Section Comparaison « Avec nous / Sans nous » — Adaptations écrans
+   ========================================================================== */
+@media (max-width: 860px) {
+  .compare-stage-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .compare-spine-badge {
+    display: none;
+  }
+
+  .compare-side--without {
+    border-left: 0;
+  }
+
+  /* Sans JS : les deux panneaux restent empilés et visibles */
+  .compare-stage:not(.is-switchable) .compare-side--without {
+    border-top: 1px solid var(--cmp-divider);
+  }
+
+  .compare-stage.is-switchable .compare-switch {
+    display: grid;
+    margin: 22px 24px 0;
+  }
+
+  .compare-stage.is-switchable .compare-side {
+    padding-top: 24px;
+    animation: comparePanelFade 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .compare-stage.is-switchable[data-active-panel="with"] .compare-side--without,
+  .compare-stage.is-switchable[data-active-panel="without"] .compare-side--with {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .compare-stage {
+    border-radius: 22px;
+  }
+
+  .compare-stage .compare-side {
+    padding: 22px 20px 24px;
+  }
+
+  .compare-stage.is-switchable .compare-switch {
+    margin: 16px 16px 0;
+  }
+
+  .compare-stage.is-switchable .compare-side {
+    padding-top: 20px;
+  }
+
+  .compare-stage .compare-side h3 {
+    font-size: clamp(1.32rem, 6vw, 1.55rem);
+  }
+
+  .compare-viz {
+    margin-top: 20px;
+  }
+
+  .compare-list li {
+    padding: 15px 28px 15px 0;
+    column-gap: 12px;
+    font-size: 0.85rem;
+  }
+
+  .compare-list li::after {
+    top: 19px;
+  }
+
+  .compare-list li strong {
+    font-size: 0.93rem;
+  }
+
+  .compare-stage-foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .compare-cta {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Navigation repliable (<= 1120px) : Logo à gauche, [Langue] [Thème] [Menu] à droite
+   ========================================================================== */
+/* Bande desktop intermédiaire : éviter toute compression du CTA avant le point de rupture */
+@media (min-width: 1121px) and (max-width: 1180px) {
+  .nav {
+    gap: 14px;
+  }
+
+  .nav-links {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 1120px) {
+  .nav {
+    position: static; /* ancre le panneau flottant sur .header (position: sticky) */
+    height: 84px;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
   .brand-logo {
     height: auto;
     max-height: 44px;
-    max-width: min(132px, 38vw);
+    max-width: min(132px, 36vw);
+  }
+
+  .nav .wordmark {
+    order: 1;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .nav .language-switcher {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .nav .theme-toggle {
+    order: 3;
+    margin-left: 0;
+  }
+
+  .menu-toggle {
+    display: grid;
+    place-items: center;
+    order: 4;
+    margin-left: auto; /* repli à droite même si le sélecteur de langue est absent */
+  }
+
+  .nav:has(.language-switcher) .menu-toggle {
+    margin-left: 0;
+  }
+
+  .nav-cta {
+    display: none;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 16px;
+    right: 16px;
+    z-index: 70;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    max-height: calc(100dvh - 112px);
+    margin: 0;
+    padding: 10px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    list-style: none;
+    border: 1px solid rgba(13, 94, 132, 0.14);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.98);
+  }
+
+  .nav-links.open {
+    display: flex;
+    animation: navMenuIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-links li {
+    margin: 0;
+  }
+
+  .nav-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 13px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #25324a;
+  }
+
+  .nav-links a.active {
+    color: var(--blue-deep);
+    background: rgba(22, 135, 181, 0.09);
+  }
+
+  .nav-links .nav-mobile-cta-item {
+    display: block;
+  }
+
+  .language-menu {
+    right: -8px;
   }
 }
 
-/* Section Comparaison « Avec nous / Sans nous » */
-@media (max-width: 980px) {
-  .compare-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 460px) {
-  .compare-scene {
-    height: 220px;
-    padding: 18px 16px 0;
+@media (max-width: 380px) {
+  .nav {
+    gap: 6px;
   }
 
-  .scene-float--prog,
-  .scene-float--stuck {
-    right: 10px;
-    bottom: 10px;
-    width: 104px;
+  .nav .brand-logo {
+    max-width: min(112px, 32vw);
+    max-height: 38px;
+  }
+
+  .nav .menu-toggle,
+  .nav .theme-toggle {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+  }
+
+  .nav .language-toggle {
+    min-height: 40px;
+    padding: 0 9px;
+    gap: 5px;
+  }
+
+  .nav .language-toggle .language-chevron {
+    display: none;
   }
 }

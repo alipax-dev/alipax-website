@@ -1,18 +1,60 @@
-import { applyLanguage } from './traductions.js?v=1.0.9';
+import { applyLanguage } from './traductions.js?v=1.0.10';
 
 /**
  * Navigation - Composant Menu Mobile
  * Gère l'ouverture, la fermeture et l'accessibilité du menu de navigation.
  */
 
+const MOBILE_NAV_MEDIA_QUERY = '(max-width: 1120px)';
+
+function getMenuLabels() {
+  const language = getCurrentLanguage();
+  const labels = {
+    fr: { open: 'Ouvrir le menu', close: 'Fermer le menu' },
+    en: { open: 'Open menu', close: 'Close menu' },
+    rn: { open: 'Fungura menu', close: 'Funga menu' },
+  };
+  return labels[language] || labels.fr;
+}
+
+function prepareMobileMenuToggle(toggle) {
+  if (toggle.querySelector('.menu-toggle-icon')) return;
+  toggle.innerHTML = '<span class="menu-toggle-icon" aria-hidden="true"><i></i><i></i><i></i></span>';
+}
+
+function prepareMobileMenuCta(links) {
+  if (links.querySelector('.nav-mobile-cta-item')) return;
+  const header = links.closest('header') || document;
+  const cta = header.querySelector('.nav-cta');
+  if (!cta) return;
+
+  const item = document.createElement('li');
+  item.className = 'nav-mobile-cta-item';
+
+  const link = document.createElement('a');
+  link.className = 'nav-mobile-cta';
+  link.setAttribute('href', cta.getAttribute('href') || '/demarrer-un-projet');
+
+  const label = document.createElement('span');
+  label.textContent = cta.textContent.trim();
+  link.append(label);
+  link.insertAdjacentHTML(
+    'beforeend',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+  );
+
+  item.append(link);
+  links.append(item);
+}
+
 export function initNavigation() {
   initSmoothWheelScroll();
   initColorTheme();
-  initLanguageSwitcher();
 
   const header = document.querySelector('.header');
   const toggle = document.getElementById('menuToggle');
   const links = document.getElementById('navLinks');
+  let setMenuOpen = () => {};
 
   if (header && header.dataset.scrollInit !== 'true') {
     header.dataset.scrollInit = 'true';
@@ -24,32 +66,73 @@ export function initNavigation() {
     window.addEventListener('scroll', syncHeader, { passive: true });
   }
 
-  if (!toggle || !links || toggle.dataset.navInit === 'true') {
-    return;
-  }
-  toggle.dataset.navInit = 'true';
+  if (toggle && links && toggle.dataset.navInit !== 'true') {
+    toggle.dataset.navInit = 'true';
+    prepareMobileMenuToggle(toggle);
+    prepareMobileMenuCta(links);
+    links.setAttribute('data-scroll-native', '');
 
-  // Gestionnaire d'ouverture / fermeture du menu mobile
-  toggle.addEventListener('click', () => {
-    const isOpen = links.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', String(isOpen));
-    toggle.setAttribute('aria-label', isOpen ? 'Fermer le menu' : 'Ouvrir le menu');
-  });
+    const mobileNavMedia = window.matchMedia(MOBILE_NAV_MEDIA_QUERY);
 
-  // Fermeture automatique du menu après sélection d'un lien
-  const linkElements = links.querySelectorAll('a');
-  linkElements.forEach((link) => {
-    link.addEventListener('click', () => {
-      if (links.classList.contains('open')) {
-        links.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.setAttribute('aria-label', 'Ouvrir le menu');
+    setMenuOpen = (open, { focusToggle = false } = {}) => {
+      const isOpen = Boolean(open) && mobileNavMedia.matches;
+      links.classList.toggle('open', isOpen);
+      header?.classList.toggle('menu-open', isOpen);
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      const labels = getMenuLabels();
+      toggle.setAttribute('aria-label', isOpen ? labels.close : labels.open);
+
+      if (isOpen) {
+        document.dispatchEvent(new CustomEvent('alipax:close-language-menu'));
+      } else if (focusToggle) {
+        toggle.focus();
+      }
+    };
+
+    const labels = getMenuLabels();
+    toggle.setAttribute('aria-label', labels.open);
+
+    // Gestionnaire d'ouverture / fermeture du menu mobile
+    toggle.addEventListener('click', () => {
+      setMenuOpen(!links.classList.contains('open'));
+    });
+
+    // Fermeture automatique du menu après sélection d'un lien (y compris le CTA mobile)
+    links.addEventListener('click', (event) => {
+      if (event.target.closest('a') && links.classList.contains('open')) {
+        setMenuOpen(false);
       }
     });
+
+    // Fermeture au clavier (Échap) et au clic en dehors de l'en-tête
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && links.classList.contains('open')) {
+        setMenuOpen(false, { focusToggle: true });
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!links.classList.contains('open')) return;
+      if (header && !header.contains(event.target)) setMenuOpen(false);
+    });
+
+    // Réinitialise l'état du menu lors du passage sur grand écran
+    const handleViewportChange = (event) => {
+      if (!event.matches) setMenuOpen(false);
+    };
+    if (mobileNavMedia.addEventListener) {
+      mobileNavMedia.addEventListener('change', handleViewportChange);
+    } else if (mobileNavMedia.addListener) {
+      mobileNavMedia.addListener(handleViewportChange);
+    }
+  }
+
+  initLanguageSwitcher({
+    onOpen: () => setMenuOpen(false),
   });
 }
 
-function initLanguageSwitcher() {
+function initLanguageSwitcher({ onOpen } = {}) {
   const nav = document.querySelector('.nav, .not-found-header');
   if (!nav || nav.querySelector('[data-language-switcher]')) return;
 
@@ -90,6 +173,7 @@ function initLanguageSwitcher() {
   const toggle = switcher.querySelector('.language-toggle');
   const menu = switcher.querySelector('.language-menu');
   const setOpen = (open) => {
+    if (open && typeof onOpen === 'function') onOpen();
     menu.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
     switcher.classList.toggle('is-open', open);
@@ -107,6 +191,9 @@ function initLanguageSwitcher() {
   });
   document.addEventListener('click', (event) => {
     if (!switcher.contains(event.target)) setOpen(false);
+  });
+  document.addEventListener('alipax:close-language-menu', () => {
+    if (!menu.hidden) setOpen(false);
   });
 
   applyLanguage(currentLanguage);
