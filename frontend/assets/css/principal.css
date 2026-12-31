@@ -1672,3 +1672,54 @@ button:focus-visible {
   color: #183b31;
   transform: translateY(-2px);
 }
+
+/* --------------------------------------------------------------------------
+   Icônes Lucide dans les titres de pages et de sections
+   -------------------------------------------------------------------------- */
+[data-title-icon]::before {
+  display: inline-block;
+  width: 0.68em;
+  height: 0.68em;
+  margin-inline-end: 0.18em;
+  vertical-align: -0.06em;
+  background-color: currentColor;
+  -webkit-mask-image: var(--title-icon);
+  mask-image: var(--title-icon);
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  content: '';
+}
+
+[data-title-icon="rocket"] { --title-icon: url('/assets/images/icons/lucide/rocket.svg'); }
+[data-title-icon="code-xml"] { --title-icon: url('/assets/images/icons/lucide/code-xml.svg'); }
+[data-title-icon="target"] { --title-icon: url('/assets/images/icons/lucide/target.svg'); }
+[data-title-icon="users-round"] { --title-icon: url('/assets/images/icons/lucide/users-round.svg'); }
+[data-title-icon="folder-kanban"] { --title-icon: url('/assets/images/icons/lucide/folder-kanban.svg'); }
+[data-title-icon="cpu"] { --title-icon: url('/assets/images/icons/lucide/cpu.svg'); }
+[data-title-icon="workflow"] { --title-icon: url('/assets/images/icons/lucide/workflow.svg'); }
+[data-title-icon="git-compare-arrows"] { --title-icon: url('/assets/images/icons/lucide/git-compare-arrows.svg'); }
+[data-title-icon="message-square-quote"] { --title-icon: url('/assets/images/icons/lucide/message-square-quote.svg'); }
+[data-title-icon="book-open-text"] { --title-icon: url('/assets/images/icons/lucide/book-open-text.svg'); }
+[data-title-icon="briefcase-business"] { --title-icon: url('/assets/images/icons/lucide/briefcase-business.svg'); }
+[data-title-icon="clipboard-list"] { --title-icon: url('/assets/images/icons/lucide/clipboard-list.svg'); }
+[data-title-icon="file-text"] { --title-icon: url('/assets/images/icons/lucide/file-text.svg'); }
+[data-title-icon="messages-square"] { --title-icon: url('/assets/images/icons/lucide/messages-square.svg'); }
+[data-title-icon="lightbulb"] { --title-icon: url('/assets/images/icons/lucide/lightbulb.svg'); }
+[data-title-icon="layers"] { --title-icon: url('/assets/images/icons/lucide/layers.svg'); }
+[data-title-icon="wrench"] { --title-icon: url('/assets/images/icons/lucide/wrench.svg'); }
+[data-title-icon="blocks"] { --title-icon: url('/assets/images/icons/lucide/blocks.svg'); }
+[data-title-icon="shield-check"] { --title-icon: url('/assets/images/icons/lucide/shield-check.svg'); }
+[data-title-icon="package-check"] { --title-icon: url('/assets/images/icons/lucide/package-check.svg'); }
+[data-title-icon="badge-dollar-sign"] { --title-icon: url('/assets/images/icons/lucide/badge-dollar-sign.svg'); }
+
+@media (max-width: 520px) {
+  [data-title-icon]::before {
+    width: 0.58em;
+    height: 0.58em;
+    margin-inline-end: 0.14em;
+  }
+}
