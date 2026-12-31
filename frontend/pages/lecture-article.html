@@ -3,25 +3,34 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Lecture Article — Blog Tech ALIPAX Burundi & RDC</title>
-    <meta name="description" content="Article technique et retour d'expérience sur l'ingénierie logicielle par l'équipe ALIPAX à Bujumbura (Burundi) et à Uvira (Sud-Kivu, RDC)." />
-    <link rel="canonical" href="https://alipax.dev/lecture-article" />
+    <title>Redirection vers l’article — Blog ALIPAX</title>
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="https://alipax.dev/blog/comment-structurer-base-de-donnees-perenne" />
+    <meta http-equiv="refresh" content="0; url=/blog/comment-structurer-base-de-donnees-perenne" />
+    <script>
+      (function () {
+        var allowed = ["comment-structurer-base-de-donnees-perenne","paiement-mobile-ecommerce-burundi-rdc","seo-local-bujumbura-uvira-pme","securite-application-web-bonnes-pratiques","application-web-ou-mobile-choisir","optimiser-vitesse-site-web-core-web-vitals"];
+        var match = window.location.pathname.match(/^\/(fr|en|rn)(?:\/|$)/);
+        var prefix = match ? '/' + match[1] : '';
+        var slug = new URLSearchParams(window.location.search).get('slug') || 'comment-structurer-base-de-donnees-perenne';
+        if (allowed.indexOf(slug) === -1) slug = 'comment-structurer-base-de-donnees-perenne';
+        window.location.replace(prefix + '/blog/' + slug);
+      })();
+    </script>
     <link rel="icon" href="/favicon.ico" />
     <link rel="manifest" href="/manifest.json" />
-
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
     <link rel="stylesheet" href="/assets/css/principal.css?v=1.2.28" />
-    <link rel="stylesheet" href="/assets/css/composants.css?v=1.2.48" />
+    <link rel="stylesheet" href="/assets/css/composants.css?v=1.2.50" />
     <link rel="stylesheet" href="/assets/css/animations.css?v=1.2.3" />
     <link rel="stylesheet" href="/assets/css/responsive.css?v=1.2.25" />
-
-    <script type="module" src="/assets/js/composants/navigation.js?v=1.3.7"></script>
+    <link rel="stylesheet" href="/assets/css/blog-editorial.css?v=1.0.0" />
+    <script type="module" src="/assets/js/composants/navigation.js?v=1.3.10"></script>
   </head>
   <body>
-    <header class="header">
+<header class="header">
       <nav class="nav container" aria-label="Navigation principale">
         <a class="wordmark wordmark--logo" href="/" aria-label="ALIPAX, accueil">
           <img
@@ -48,47 +57,75 @@
       </nav>
     </header>
 
-    <main>
-      <section class="page-hero">
-        <div class="container page-hero-inner">
-          <span class="badge-location">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 00-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 00-8-8zm0 11a3 3 0 110-6 3 3 0 010 6z"/></svg>
-            Blog Tech · Ingénierie Logicielle
-          </span>
-          <span class="kicker">Article Technique</span>
-          <h1 class="page-hero-title" data-title-icon="book-open-text">Comment structurer une <span>base de données</span> pérenne.</h1>
-          <p class="page-hero-desc">
-            Conseils pratiques et règles de conception pour garantir la scalabilité et l'intégrité de vos données métier.
-          </p>
+    <main class="be-scope">
+      <div class="container">
+        <div class="be-redirect-box">
+          <h1 class="be-redirect-title">Redirection vers notre blog…</h1>
+          <p class="be-redirect-text">Les articles ALIPAX disposent désormais d’une adresse dédiée et permanente. Si la redirection ne s’ouvre pas automatiquement, cliquez ci-dessous.</p>
+          <a class="be-btn-primary" href="/blog/comment-structurer-base-de-donnees-perenne">Lire l’article sur les bases de données</a>
         </div>
-      </section>
-
-      <section class="page-section">
-        <div class="container" style="max-width: 800px;">
-          <div class="card-pro">
-            <p style="color: var(--muted); line-height: 1.85; margin-bottom: 20px;">
-              Dans la conception d'un logiciel d'entreprise, la modélisation de la base de données est l'étape fondatrice. Une erreur commise au niveau des clés étrangères, des index ou des contraintes d'intégrité se paie cher des mois plus tard lors de la montée en charge.
-            </p>
-            <h2 style="font: 800 1.3rem 'Manrope', sans-serif; color: var(--navy); margin: 25px 0 15px;" data-title-icon="file-text">1. Normaliser avant d'optimiser</h2>
-            <p style="color: var(--muted); line-height: 1.85; margin-bottom: 20px;">
-              Une normalisation en 3ème forme normale permet d'éliminer les redondances et d'éviter les anomalies de mise à jour. C'est la base de tout schéma relationnel sain.
-            </p>
-            <h2 style="font: 800 1.3rem 'Manrope', sans-serif; color: var(--navy); margin: 25px 0 15px;" data-title-icon="file-text">2. Indexer avec mesure</h2>
-            <p style="color: var(--muted); line-height: 1.85; margin-bottom: 30px;">
-              Chaque index accélère la lecture mais ralentit les écritures. Il convient d'analyser vos requêtes les plus fréquentes avec <code>EXPLAIN ANALYZE</code> avant d'ajouter des index composites.
-            </p>
-            <a class="btn" href="/blog"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Retour aux articles du blog</a>
-          </div>
-        </div>
-      </section>
+      </div>
     </main>
 
-    <footer class="footer">
+<footer class="footer">
       <div class="container">
-        <div class="footer-bottom" style="border: 0; padding: 0;">
+        <div class="footer-grid">
+          <div>
+            <a class="wordmark wordmark--logo" href="/" aria-label="ALIPAX, accueil">
+              <img
+                class="brand-logo"
+                src="/assets/images/logos/alipax_header_logo_transparent.png"
+                alt="ALIPAX — Software Development Company"
+                width="2172"
+                height="724"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <p class="footer-intro">
+              Entreprise de développement web et logiciel basée à Bujumbura (Burundi), avec un siège à Uvira (Sud-Kivu, RDC) et des partenaires à Kindu, Bunia et Dhaka.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>Découvrir ALIPAX</h4>
+            <ul>
+              <li><a href="/a-propos">À propos</a></li>
+              <li><a href="/equipe">Équipe</a></li>
+              <li><a href="/nos-services">Services</a></li>
+              <li><a href="/portfolio">Portfolio</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Ressources</h4>
+            <ul>
+              <li><a href="/blog">Blog</a></li>
+              <li><a href="/faq">Questions fréquentes</a></li>
+              <li><a href="/temoignages">Témoignages</a></li>
+              <li><a href="/technologies">Technologies</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Nous contacter</h4>
+            <div class="footer-contact">
+              <span class="footer-strong">Siège Burundi</span><br />
+              Bujumbura, Maramvya, quartier Buhomba<br />
+              <a href="tel:+25765269379">+257 65 26 93 79</a> · <a href="https://wa.me/25766559584" target="_blank" rel="noopener">WhatsApp +257 66 55 95 84</a><br />
+              <span class="footer-strong">Siège RDC — Sud-Kivu</span><br />
+              Uvira, quartier Kibondwe, Av. Kabego N°30<br />
+              <a href="tel:+243829465643">+243 82 94 65 643</a> · <a href="https://wa.me/243829465643" target="_blank" rel="noopener">WhatsApp</a><br />
+              <a class="footer-email" href="mailto:contact@alipax.dev">contact@alipax.dev</a> · 24h/24, 7j/7<br />
+              <a class="footer-project-link" href="/demarrer-un-projet">Parlons de votre besoin <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
           <span>© 2026, <span class="footer-brand">ALIPAX</span>. Tous droits réservés.</span>
-          <span>Bujumbura · Uvira (Sud-Kivu) · 24h/24, 7j/7</span>
-          <span><a href="/blog">Blog</a> · <a href="/contact">Contact</a></span>
+          <span>Burundi · Sud-Kivu (RDC) · Kindu · Bunia · Dhaka</span>
+          <span><a href="/mentions-legales">Mentions légales</a> · <a href="/politique-confidentialite">Confidentialité</a></span>
         </div>
       </div>
     </footer>

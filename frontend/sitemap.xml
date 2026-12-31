@@ -62,9 +62,45 @@
   </url>
   <url>
     <loc>https://alipax.dev/blog</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://alipax.dev/blog/comment-structurer-base-de-donnees-perenne</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://alipax.dev/blog/paiement-mobile-ecommerce-burundi-rdc</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://alipax.dev/blog/seo-local-bujumbura-uvira-pme</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://alipax.dev/blog/securite-application-web-bonnes-pratiques</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://alipax.dev/blog/application-web-ou-mobile-choisir</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://alipax.dev/blog/optimiser-vitesse-site-web-core-web-vitals</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://alipax.dev/faq</loc>
@@ -74,9 +110,9 @@
   </url>
   <url>
     <loc>https://alipax.dev/temoignages</loc>
-    <lastmod>2026-11-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://alipax.dev/carrieres</loc>
