@@ -7,6 +7,14 @@ import { applyLanguage } from './traductions.js?v=1.0.10';
 
 const MOBILE_NAV_MEDIA_QUERY = '(max-width: 1120px)';
 
+// Drapeaux officiels (France, Royaume-Uni pour EN, Burundi pour le kirundi / code ISO rn),
+// découpés en cercle via viewBox 48x48. Aucun texte ni code pays visible dans le menu.
+const LANGUAGE_FLAG_SVGS = {
+  fr: '<svg class="language-flag" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true" focusable="false"><clipPath id="langFlagCircleFr"><circle cx="24" cy="24" r="24"/></clipPath><g clip-path="url(#langFlagCircleFr)"><rect width="48" height="48" fill="#002654"/><rect x="16" width="32" height="48" fill="#ffffff"/><rect x="32" width="16" height="48" fill="#CE1126"/></g><circle class="language-flag-rim" cx="24" cy="24" r="23.5" fill="none"/></svg>',
+  en: '<svg class="language-flag" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true" focusable="false"><defs><clipPath id="langFlagCircleEn"><circle cx="24" cy="24" r="24"/></clipPath><clipPath id="langFlagBoxEn"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="langFlagDiagEn"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath></defs><g clip-path="url(#langFlagCircleEn)"><g transform="translate(-24 0) scale(1.6)"><g clip-path="url(#langFlagBoxEn)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="m0 0 60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="m0 0 60 30m0-30L0 30" clip-path="url(#langFlagDiagEn)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></g></g><circle class="language-flag-rim" cx="24" cy="24" r="23.5" fill="none"/></svg>',
+  rn: '<svg class="language-flag" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true" focusable="false"><defs><clipPath id="langFlagCircleRn"><circle cx="24" cy="24" r="24"/></clipPath><clipPath id="langFlagBoxRn"><path d="M-50-30H50v60H-50z"/></clipPath></defs><g clip-path="url(#langFlagCircleRn)"><g transform="translate(24 24) scale(0.8)"><path d="M-50-30H50v60H-50z" fill="#c8102e"/><path fill="#43b02a" stroke="#fff" stroke-width="8" clip-path="url(#langFlagBoxRn)" d="M-55-33v66L55-33v66z"/><circle fill="#fff" r="17"/><g fill="#c8102e" stroke="#43b02a" stroke-width="0.36"><path d="m0-12.44 1.051 1.82h2.101L2.102-8.8l1.05 1.82H1.051L0-5.16l-1.051-1.82h-2.101l1.05-1.82-1.05-1.82h2.101z"/><path transform="rotate(120)" d="m0-12.44 1.051 1.82h2.101L2.102-8.8l1.05 1.82H1.051L0-5.16l-1.051-1.82h-2.101l1.05-1.82-1.05-1.82h2.101z"/><path transform="rotate(240)" d="m0-12.44 1.051 1.82h2.101L2.102-8.8l1.05 1.82H1.051L0-5.16l-1.051-1.82h-2.101l1.05-1.82-1.05-1.82h2.101z"/></g></g></g><circle class="language-flag-rim" cx="24" cy="24" r="23.5" fill="none"/></svg>',
+};
+
 function getMenuLabels() {
   const language = getCurrentLanguage();
   const labels = {
@@ -141,9 +149,9 @@ function initLanguageSwitcher({ onOpen } = {}) {
     ? '/'
     : getUnlocalizedPath(window.location.pathname);
   const languages = [
-    { code: 'fr', label: 'Français', target: `${getLocalizedPath(currentPath, 'fr')}${window.location.search}${window.location.hash}` },
-    { code: 'en', label: 'English', target: `${getLocalizedPath(currentPath, 'en')}${window.location.search}${window.location.hash}` },
-    { code: 'rn', label: 'Ikirundi', target: `${getLocalizedPath(currentPath, 'rn')}${window.location.search}${window.location.hash}` },
+    { code: 'fr', label: 'Français', flag: LANGUAGE_FLAG_SVGS.fr, target: `${getLocalizedPath(currentPath, 'fr')}${window.location.search}${window.location.hash}` },
+    { code: 'en', label: 'English', flag: LANGUAGE_FLAG_SVGS.en, target: `${getLocalizedPath(currentPath, 'en')}${window.location.search}${window.location.hash}` },
+    { code: 'rn', label: 'Ikirundi', flag: LANGUAGE_FLAG_SVGS.rn, target: `${getLocalizedPath(currentPath, 'rn')}${window.location.search}${window.location.hash}` },
   ];
   const switcher = document.createElement('div');
   switcher.className = 'language-switcher';
@@ -156,12 +164,9 @@ function initLanguageSwitcher({ onOpen } = {}) {
       <span>${currentLanguage.toUpperCase()}</span>
       <svg class="language-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <div class="language-menu" id="language-menu" hidden>
-      <span class="language-menu-label">Langue</span>
-      ${languages.map(({ code, label, target }) => `
-        <a class="language-option${code === currentLanguage ? ' is-current' : ''}" href="${target}" lang="${code}"${code === currentLanguage ? ' aria-current="page"' : ''}>
-          <span>${label}</span><span class="language-code">${code.toUpperCase()}</span>
-        </a>
+    <div class="language-menu" id="language-menu" role="group" aria-label="Choisir la langue" hidden>
+      ${languages.map(({ code, label, flag, target }) => `
+        <a class="language-option${code === currentLanguage ? ' is-current' : ''}" href="${target}" lang="${code}" hreflang="${code}" aria-label="${label}" title="${label}"${code === currentLanguage ? ' aria-current="page"' : ''}>${flag}</a>
       `).join('')}
     </div>
   `;
@@ -203,6 +208,13 @@ function initLanguageSwitcher({ onOpen } = {}) {
     rn: { choose: 'Hitamwo ururimi', navigation: 'Ingendamigambi nyamukuru' },
   }[currentLanguage];
   toggle.setAttribute('aria-label', languageLabels.choose);
+  menu.setAttribute('aria-label', languageLabels.choose);
+  // Chaque langue est nommée dans sa langue native (cohérent avec lang/hreflang),
+  // sans être réécrite par le dictionnaire de l'interface courante.
+  menu.querySelectorAll('.language-option').forEach((option, index) => {
+    option.setAttribute('aria-label', languages[index].label);
+    option.setAttribute('title', languages[index].label);
+  });
   if (nav.tagName === 'NAV') nav.setAttribute('aria-label', languageLabels.navigation);
   localizeInternalLinks(currentLanguage);
   document.documentElement.lang = currentLanguage;

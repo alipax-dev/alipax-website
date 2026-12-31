@@ -3,7 +3,7 @@
  * Orchestre les composants et animations spécifiques à la landing page ALIPAX.
  */
 
-import { initNavigation } from '../composants/navigation.js?v=1.3.7';
+import { initNavigation } from '../composants/navigation.js?v=1.3.10';
 
 /**
  * Met à jour dynamiquement l'année dans le copyright du footer.
