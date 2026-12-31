@@ -75,6 +75,7 @@
 
   /* Navigation mobile & menu dépliant */
   .nav {
+    position: relative;
     height: 88px;
     gap: 12px;
   }
@@ -94,7 +95,7 @@
 
   .nav-links {
     position: absolute;
-    top: 87px;
+    top: 100%;
     left: 0;
     right: 0;
     display: none;
@@ -144,12 +145,13 @@
     margin-top: 3px;
   }
 
-  .brand-stage {
-    width: min(100%, 420px);
+  .hero-illustration {
+    width: min(100%, 380px);
+    margin-inline: auto;
   }
 
-  .brand-symbol-large {
-    transform: scale(0.9) rotate(-9deg);
+  .brand-stage {
+    width: min(100%, 420px);
   }
 
   .trust-grid {
@@ -392,12 +394,12 @@
     min-height: 320px;
   }
 
-  .brand-stage {
-    width: min(100%, 330px);
+  .hero-illustration {
+    width: min(100%, 300px);
   }
 
-  .brand-symbol-large {
-    transform: scale(0.72) rotate(-9deg);
+  .brand-stage {
+    width: min(100%, 330px);
   }
 
   .about-visual {
@@ -435,10 +437,16 @@
     padding: 22px;
   }
 
-  .window-illustration {
+  .focus-image {
     right: 12px;
     width: 78%;
     height: 190px;
+  }
+
+  .focus-image--small {
+    right: 12px;
+    width: 60%;
+    height: 110px;
   }
 
   .window-layout {

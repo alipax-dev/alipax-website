@@ -167,45 +167,6 @@
   filter: brightness(1.65) contrast(1.04) saturate(1.05);
 }
 
-/* Grand symbole de marque ALIPAX (3 barres inclinées) */
-.brand-symbol-large {
-  position: relative;
-  z-index: 3;
-  width: 245px;
-  height: 245px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 17px;
-  transform: rotate(-9deg);
-}
-
-.brand-symbol-large span {
-  display: block;
-  width: 48px;
-  border-radius: 12px 12px 7px 7px;
-  transform: skew(-17deg);
-  box-shadow: 0 18px 35px rgba(23, 34, 62, 0.12);
-}
-
-.brand-symbol-large span:nth-child(1) {
-  height: 151px;
-  background: var(--blue-strong);
-  margin-top: 30px;
-}
-
-.brand-symbol-large span:nth-child(2) {
-  height: 207px;
-  background: var(--green);
-  margin-top: -18px;
-}
-
-.brand-symbol-large span:nth-child(3) {
-  height: 111px;
-  background: var(--red);
-  margin-top: 68px;
-}
-
 /* --------------------------------------------------------------------------
    Boutons & Actions
    -------------------------------------------------------------------------- */
@@ -765,6 +726,37 @@
 
 .focus-side:last-child {
   background: #FFF1F2;
+}
+
+/* Image réelle pour les cartes Focus */
+.focus-image {
+  position: absolute;
+  right: 20px;
+  bottom: 0;
+  width: 58%;
+  height: 230px;
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(28, 76, 105, 0.14);
+  transform: rotate(-2deg);
+}
+
+.focus-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.focus-image--small {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  width: 46%;
+  height: 130px;
+  border-radius: 10px;
+  transform: rotate(0deg);
 }
 
 /* Illustration Fenêtre d'interface (Focus 01) */
@@ -1419,7 +1411,8 @@
 :root:not([data-theme="light"]) .about-card,
 :root:not([data-theme="light"]) .contact-info-box { background: var(--dark-surface-raised); }
 
-:root:not([data-theme="light"]) .team-profile-socials li span {
+:root:not([data-theme="light"]) .team-profile-socials li span,
+:root:not([data-theme="light"]) .team-profile-socials li a {
   border-color: rgba(229, 219, 195, 0.2);
   background: rgba(48, 54, 64, 0.78);
 }
@@ -1606,6 +1599,7 @@
 :root:not([data-theme="light"]) .window-top { border-color: var(--dark-border); }
 :root:not([data-theme="light"]) .window-side { background: #39362e; }
 :root:not([data-theme="light"]) .stack-graphic span { background: rgba(238, 233, 223, 0.08); }
+:root:not([data-theme="light"]) .focus-image { box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4); }
 
 :root:not([data-theme="light"]) .cta-panel {
   border-color: rgba(229, 222, 207, 0.16);
