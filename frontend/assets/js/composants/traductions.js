@@ -21,6 +21,7 @@ const translations = {
     'Portrait d’Alidi, membre de l’équipe ALIPAX': 'Portrait of Alidi, member of the ALIPAX team',
     'Langue': 'Language', 'Français': 'French', 'English': 'English', 'Ikirundi': 'Kirundi',
     'Façonner l’avenir sans limites.': 'Shaping the future without limits.',
+    'Agence web & développement logiciel · Burundi · RDC': 'Web and software development agency · Burundi · DRC',
     'Votre projet d’abord.': 'Your project first.', 'La': 'Then', 'technologie': 'technology', 'ensuite.': 'comes next.',
     'Un site pour présenter votre activité, une application pour organiser vos opérations ou un logiciel pour mieux gérer votre travail ? Nous partons de votre objectif et construisons la réponse avec vous.': 'Need a website to present your business, an app to organize your operations, or software to manage your work? We start with your goal and build the right solution with you.',
     'Nous commençons par comprendre': 'We start by understanding', 'ce que vous cherchez à résoudre.': 'what you need to solve.',
@@ -42,6 +43,7 @@ const translations = {
     'Nous préparons l’évolution': 'We plan for what comes next', 'La solution doit pouvoir être testée, entretenue et améliorée.': 'The solution should be easy to test, maintain, and improve.',
     'Comment nous travaillons avec vous': 'How we work with you', 'Parlons de votre projet': 'Let’s talk about your project',
     'Nous contacter': 'Contact us', 'Découvrir l’équipe': 'Meet the team', 'Voir les projets': 'Explore our work',
+    'Tarification & devis': 'Pricing and quotes',
     'Découvrir ALIPAX': 'Discover ALIPAX', 'Ressources': 'Resources', 'Questions fréquentes': 'Frequently asked questions',
     'Témoignages': 'Testimonials', 'Technologies': 'Technology', 'Mentions légales': 'Legal notice', 'Confidentialité': 'Privacy',
     'Démarrer un projet': 'Start a project', 'Demander un devis': 'Request a quote', 'Nos services': 'Our services',
@@ -175,6 +177,7 @@ const translations = {
     'Portrait d’Alidi, membre de l’équipe ALIPAX': 'Ifoto ya Alidi, ari mu bagize umugwi wa ALIPAX',
     'Langue': 'Ururimi', 'Français': 'Igifaransa', 'English': 'Icongereza', 'Ikirundi': 'Ikirundi',
     'Façonner l’avenir sans limites.': 'Gukora kazoza ata mipaka.',
+    'Agence web & développement logiciel · Burundi · RDC': 'Ishirahamwe rikora imbuga na porogarama · Uburundi · RDC',
     'Votre projet d’abord.': 'Umugambi wanyu ni wo uza imbere.', 'La': 'Ubuhinga', 'technologie': 'bwa none', 'ensuite.': 'bukurikira.',
     'Un site pour présenter votre activité, une application pour organiser vos opérations ou un logiciel pour mieux gérer votre travail ? Nous partons de votre objectif et construisons la réponse avec vous.': 'Mukeneye urubuga rwo kumenyekanisha ibikorwa vyanyu, porogarama yo gutunganya imirimo, canke porogarama yo gucungera neza ibikorwa? Tubanza kumenya intumbero yanyu, tugaca dushira hamwe inyishu ibereye.',
     'Nous commençons par comprendre': 'Tubanza gutahura', ' ce que vous cherchez à résoudre.': ' ingorane mushaka gutorera umuti.',
@@ -189,6 +192,7 @@ const translations = {
     '06 / SUIVI': '06 / GUKURIKIRANA', 'Maintenance des applications': 'Kwama dusana porogarama', 'Après la mise en ligne, on reste à vos côtés pour les mises à jour, le suivi et les corrections.': 'Porogarama imaze gushirwa ku rubuga, tubandanya kubafasha mu kuyivugurura, kuyikurikirana no gukosora ibitagenda.',
     '07 / SÉCURITÉ': '07 / UMUTEKANO', 'Recherche de vulnérabilités et sécurité': 'Umutekano no kurondera intege nke', 'On vérifie la sécurité de vos outils dans un cadre défini, puis on vous aide à traiter les failles repérées.': 'Turagenzura umutekano w’ibikoresho vyanyu mu masezerano twumvikanye, hanyuma tukabafasha gukosora intege nke tubonye.',
     'Nous contacter': 'Twandikire', 'Découvrir l’équipe': 'Menya umugwi wacu', 'Voir les projets': 'Raba ivyo twakoze',
+    'Tarification & devis': 'Ibiciro n’ivyo dusaba',
     'Découvrir ALIPAX': 'Menya ALIPAX', 'Ressources': 'Ivyiyumviro n’amakuru', 'Questions fréquentes': 'Ibibazo bikunda kubazwa',
     'Témoignages': 'Ivyiyumviro vy’abakiriya', 'Technologies': 'Ubuhinga', 'Mentions légales': 'Amategeko agenga urubuga',
     'Confidentialité': 'Ibanga', 'Démarrer un projet': 'Tanguza umugambi', 'Demander un devis': 'Saba ibiciro',
@@ -441,6 +445,10 @@ Object.assign(translations.en, {
   "ALIPAX est née d'une conviction : le Burundi, la RDC et l'Afrique regorgent de talents capables de concevoir des logiciels, applications et sites web aux plus hauts standards internationaux.": "ALIPAX was founded on a belief: Burundi, the DRC, and Africa have the talent to build software, applications, and websites to the highest international standards.",
   "ALIPAX est une entreprise de développement logiciel et web avec un siège à Bujumbura (Burundi) et un siège en RDC, à Uvira (Sud-Kivu). Nous accompagnons les entreprises, institutions et porteurs de projet au Burundi, au Sud-Kivu et à l'international.": "ALIPAX is a web and software development company with an office in Bujumbura (Burundi) and an office in the DRC, in Uvira (South Kivu). We support businesses, institutions, and project owners in Burundi, South Kivu, and internationally.",
   "ALIPAX répond 24h/24 et 7j/7. Au Burundi :": "ALIPAX replies 24/7. In Burundi:",
+  "ALIPAX — Agence web et logiciel au Burundi et en RDC": "ALIPAX — Web and software development agency in Burundi and the DRC",
+  "ALIPAX est une agence web et de développement logiciel à Bujumbura et Uvira. Sites internet, applications mobiles et logiciels métier sur mesure au Burundi, en RDC et à l’international.": "ALIPAX is a web and software development agency in Bujumbura and Uvira. Custom websites, mobile applications, and business software in Burundi, the DRC, and internationally.",
+  "ALIPAX — Agence web et développement logiciel au Burundi et en RDC": "ALIPAX — Web and software development agency in Burundi and the DRC",
+  "Sites web, applications et logiciels métier conçus par ALIPAX à Bujumbura et Uvira, pour le Burundi, la RDC et l’international.": "Websites, applications, and custom business software by ALIPAX in Bujumbura and Uvira, serving Burundi, the DRC, and international clients.",
   "ALIPAX — Sites web, applications et logiciels au Burundi et en RDC": "ALIPAX — Websites, applications, and software in Burundi and the DRC",
   "Article technique et retour d'expérience sur l'ingénierie logicielle par l'équipe ALIPAX à Bujumbura (Burundi) et à Uvira (Sud-Kivu, RDC).": "Technical article and case study on software engineering by the ALIPAX team in Bujumbura (Burundi) and Uvira (South Kivu, DRC).",
   "Articles, analyses et bonnes pratiques de l'ingénierie logicielle par l'équipe ALIPAX à Bujumbura (Burundi) et à Uvira (Sud-Kivu, RDC). Découvrez les coulisses de la tech africaine.": "Articles, analysis, and best practices in software engineering by the ALIPAX team in Bujumbura (Burundi) and Uvira (South Kivu, DRC). Discover the behind-the-scenes of African tech.",
@@ -580,6 +588,10 @@ Object.assign(translations.rn, {
   "ALIPAX est née d'une conviction : le Burundi, la RDC et l'Afrique regorgent de talents capables de concevoir des logiciels, applications et sites web aux plus hauts standards internationaux.": "ALIPAX yashinzwe ishingiye ku ciyumviro c’uko Uburundi, RDC na Afrika bifise abahanga bashobora guhingura porogarama n’imbuga vyiza ku rugero mpuzamakungu.",
   "ALIPAX est une entreprise de développement logiciel et web avec un siège à Bujumbura (Burundi) et un siège en RDC, à Uvira (Sud-Kivu). Nous accompagnons les entreprises, institutions et porteurs de projet au Burundi, au Sud-Kivu et à l'international.": "ALIPAX ni ishirahamwe rikora imbuga na porogarama rifise icapiro i Bujumbura (Burundi) n'icapiro muri RDC i Uvira (Sud-Kivu). Dufasha amashirahamwe, ibigo n'abafise imigambi mu Burundi, muri Sud-Kivu no hanze y'igihugu.",
   "ALIPAX répond 24h/24 et 7j/7. Au Burundi :": "ALIPAX yishura 24h/24 imisi 7. Mu Burundi:",
+  "ALIPAX — Agence web et logiciel au Burundi et en RDC": "ALIPAX — Ishirahamwe rikora imbuga na porogarama mu Burundi na RDC",
+  "ALIPAX est une agence web et de développement logiciel à Bujumbura et Uvira. Sites internet, applications mobiles et logiciels métier sur mesure au Burundi, en RDC et à l’international.": "ALIPAX ni ishirahamwe rikora imbuga n’uguhingura porogarama i Bujumbura no i Uvira. Imbuga, porogarama za telefone n’ibikoresho vy’akazi bihinguwe ku rugero rwihariye mu Burundi, muri RDC no mu bindi bihugu.",
+  "ALIPAX — Agence web et développement logiciel au Burundi et en RDC": "ALIPAX — Ishirahamwe ry’imbuga na porogarama mu Burundi na RDC",
+  "Sites web, applications et logiciels métier conçus par ALIPAX à Bujumbura et Uvira, pour le Burundi, la RDC et l’international.": "Imbuga, porogarama na porogarama z’akazi zihinguwe na ALIPAX i Bujumbura no i Uvira, mu Burundi, muri RDC no mu mahanga.",
   "ALIPAX — Sites web, applications et logiciels au Burundi et en RDC": "ALIPAX — Imbuga, porogarama n'ibikoresho mu Burundi na RDC",
   "Article technique et retour d'expérience sur l'ingénierie logicielle par l'équipe ALIPAX à Bujumbura (Burundi) et à Uvira (Sud-Kivu, RDC).": "Inyandiko y'ubuhinga n'akarorero k'umugambi ku guhingura porogarama n'umugwi wa ALIPAX i Bujumbura (Burundi) na Uvira (Sud-Kivu, RDC).",
   "Articles, analyses et bonnes pratiques de l'ingénierie logicielle par l'équipe ALIPAX à Bujumbura (Burundi) et à Uvira (Sud-Kivu, RDC). Découvrez les coulisses de la tech africaine.": "Inyandiko, isesengura n'uburyo bwiza bwo guhingura porogarama n'umugwi wa ALIPAX i Bujumbura (Burundi) na Uvira (Sud-Kivu, RDC). Raba ibiriko biraba mu buhinga muri Afrika.",
@@ -815,6 +827,8 @@ export function applyLanguage(language) {
   translateMeta('meta[name="description"]');
   translateMeta('meta[property="og:title"]');
   translateMeta('meta[property="og:description"]');
+  translateMeta('meta[name="twitter:title"]');
+  translateMeta('meta[name="twitter:description"]');
 
   const canonical = document.querySelector('link[rel="canonical"]');
   if (canonical) canonical.href = `${window.location.origin}${window.location.pathname}`;

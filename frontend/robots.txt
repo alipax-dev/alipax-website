@@ -1,6 +1,9 @@
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+
 User-agent: *
 Allow: /
 Disallow: /admin/
 
 Sitemap: https://alipax.dev/sitemap.xml
-Host: https://alipax.dev
